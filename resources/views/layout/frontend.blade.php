@@ -104,7 +104,7 @@
                     <div class="col-md-8 col-xl-6">
                         <div class="sub_header_social_icon">
                            <a href="https://wa.me/6289676423399?text=Halo%2C%20saya%20mau%20tanya%20booking%20lapangan" target="_blank" rel="noopener"><i class="flaticon-phone"></i>+62 896-7642-3399</a>
-                                                        @auth
+                                @auth
                                 <span class="header-greeting">Halo, {{ \Illuminate\Support\Str::words(auth()->user()->name, 2, '') }}</span>
                                 @if (auth()->user()->role === 'admin')
                                     <a href="{{ url('/admin') }}" class="register_icon"><i class="ti-dashboard"></i>ADMIN</a>
