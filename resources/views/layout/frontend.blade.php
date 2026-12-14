@@ -6,9 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Beranda') - {{ config('app.name') }}</title>
-    <link rel="icon" href="{{ asset('landing/img/logo minton.png') }}">
-
-        <link rel="icon" type="image/png" href="{{ asset('landing/img/badminton1.png') }}?v=2">
+    <link rel="icon" type="image/png" href="{{ asset('landing/img/badminton1.png') }}?v=2">
 
     <link rel="stylesheet" href="{{ asset('landing/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('landing/css/animate.css') }}">
@@ -20,6 +18,7 @@
     <link rel="stylesheet" href="{{ asset('landing/css/style.css') }}">
     @stack('styles')
     <style>
+        /* ===== Gambar latar (memakai asset(), jadi harus tetap di file .blade.php) ===== */
         .banner_part {
             background-image: url('{{ asset('landing/img/banner.png') }}');
             background-size: cover;
@@ -29,69 +28,71 @@
             background-image: url('{{ asset('landing/img/images3.png') }}');
             background-size: cover;
             background-position: center;
+            position: relative;
         }
         .learn_about {
             background-image: url('{{ asset('landing/img/images2.png') }}');
             background-size: cover;
             background-position: center;
         }
-        .breadcrumb_bg {
-    position: relative;
-}
-.breadcrumb_bg::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    z-index: 0;
-}
-.breadcrumb .breadcrumb_iner {
-    position: relative;
-    z-index: 1;
-}
-.breadcrumb .breadcrumb_iner .breadcrumb_iner_item h1,
-.breadcrumb .breadcrumb_iner .breadcrumb_iner_item p {
-    color: #fff !important;
-}
-.player_info_img img {
-    width: 100%;
-    height: 340px;
-    object-fit: cover;
-    object-position: top center;
-}
-.player_info .owl-nav {
-    display: none !important;
-}
 
-/* Area kanan header: telepon, sapaan, ADMIN, LOGIN/LOGOUT satu baris sejajar */
-.sub_header_social_icon {
-    float: none !important;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 10px 18px;
-}
-.sub_header_social_icon > a,
-.sub_header_social_icon > span {
-    margin: 0 !important;
-    white-space: nowrap;
-}
-.sub_header_social_icon .header-greeting {
-    font-weight: 500;
-    color: #222;
-}
-@media (max-width: 767px) {
-    .sub_header_social_icon {
-        justify-content: flex-start;
-        margin-top: 10px;
-    }
-}
+        /* ===== Banner judul halaman: lapisan gelap supaya teks putih terbaca ===== */
+        .breadcrumb_bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 0;
+        }
+        .breadcrumb .breadcrumb_iner {
+            position: relative;
+            z-index: 1;
+        }
+        .breadcrumb .breadcrumb_iner .breadcrumb_iner_item h1,
+        .breadcrumb .breadcrumb_iner .breadcrumb_iner_item p {
+            color: #fff !important;
+        }
+
+        /* ===== Gambar kartu seragam ===== */
+        .player_info_img img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            object-position: top center;
+        }
+        .player_info .owl-nav {
+            display: none !important;
+        }
+
+        /* ===== Area kanan header: telepon, sapaan, ADMIN, LOGIN/LOGOUT satu baris sejajar ===== */
+        .sub_header_social_icon {
+            float: none !important;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+        }
+        .sub_header_social_icon > a,
+        .sub_header_social_icon > span {
+            margin: 0 !important;
+            white-space: nowrap;
+        }
+        .sub_header_social_icon .header-greeting {
+            font-weight: 500;
+            color: #222;
+        }
+        @media (max-width: 767px) {
+            .sub_header_social_icon {
+                justify-content: flex-start;
+                margin-top: 10px;
+            }
+        }
     </style>
 </head>
 <body>
     <header class="header_area">
-                <div class="sub_header">
+        <div class="sub_header">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-md-4 col-xl-6">
@@ -103,10 +104,12 @@
                     </div>
                     <div class="col-md-8 col-xl-6">
                         <div class="sub_header_social_icon">
-                           <a href="https://wa.me/6289676423399?text=Halo%2C%20saya%20mau%20tanya%20booking%20lapangan" target="_blank" rel="noopener"><i class="flaticon-phone"></i>+62 896-7642-3399</a>
-                                @auth
+                            <a href="https://wa.me/6289676423399?text=Halo%2C%20saya%20mau%20tanya%20booking%20lapangan" target="_blank" rel="noopener">
+                                <i class="flaticon-phone"></i>+62 896-7642-3399
+                            </a>
+                            @auth
                                 <span class="header-greeting">Halo, {{ \Illuminate\Support\Str::words(auth()->user()->name, 2, '') }}</span>
-                                @if (auth()->user()->role === 'admin')
+                                @if (auth()->user()->isAdmin())
                                     <a href="{{ url('/admin') }}" class="register_icon"><i class="ti-dashboard"></i>ADMIN</a>
                                 @endif
                                 <a href="#" class="register_icon"
@@ -184,23 +187,30 @@
         </section>
     @endif
 
+    {{-- Notifikasi sukses dan error validasi (template ini memakai Bootstrap 4) --}}
     @if (session('success') || $errors->any())
-        <div class="container mt-4">@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
-@if ($errors->any())
-    <div class="alert alert-danger alert-dismissible fade show">
-        <ul class="mb-0">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif</div>
+        <div class="container mt-4">
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ session('success') }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Tutup">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            @endif
+            @if ($errors->any())
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Tutup">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            @endif
+        </div>
     @endif
 
     @yield('content')
@@ -225,7 +235,7 @@
                     <ul>
                         <li><span class="ti-location-pin"></span> Jl. Setiabudi No. 128, Semarang</li>
                         <li><span class="ti-mobile"></span> +62 896-7642-3399</li>
-                                                <li><span class="ti-time"></span> Buka setiap hari 07.00 - 23.00</li>
+                        <li><span class="ti-time"></span> Buka setiap hari 07.00 - 23.00</li>
                     </ul>
                 </div>
             </div>

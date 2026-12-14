@@ -1,4 +1,3 @@
-{{-- Dipakai untuk create & edit. Kirim $lapangan (opsional) untuk mode edit. --}}
 @extends('layout.admin')
 @php $edit = isset($lapangan); @endphp
 @section('title', $edit ? 'Edit Lapangan' : 'Tambah Lapangan')
