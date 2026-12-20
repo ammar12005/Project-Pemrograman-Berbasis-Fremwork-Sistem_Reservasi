@@ -20,9 +20,9 @@
     <div class="col-lg-8">
         <div class="card">
             <div class="card-body">
-                @if ($lapangan->foto)
+                @if ($lapangan->gamabar)
                     <div class="mb-4">
-                        <img src="{{ Storage::url($lapangan->foto) }}"
+                        <img src="{{ Storage::url($lapangan->gambar) }}"
                              alt="{{ $lapangan->nama }}"
                              class="img-fluid rounded"
                              style="max-height: 300px; object-fit: cover;">

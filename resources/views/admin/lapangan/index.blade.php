@@ -44,7 +44,7 @@
                                     style="object-fit: cover; border-radius: 8px;"
                                 >
                             @else
-                                <span class="text-muted">Belum ada foto</span>
+                                <span class="text-muted">Belum ada gambar</span>
                             @endif
                         </td>
 

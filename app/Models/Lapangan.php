@@ -12,7 +12,7 @@ class Lapangan extends Model
         'lantai',
         'harga',
         'deskripsi',
-        'foto',
+        'gambar',
         'aktif',
     ];
 

@@ -10,11 +10,11 @@ use Illuminate\Support\Facades\Storage;
 class LapanganController extends Controller
 {
     public function index()
-{
-    $lapangan = Lapangan::latest()->get();
+    {
+        $lapangan = Lapangan::latest()->get();
 
-    return view('admin.lapangan.index', compact('lapangan'));
-}
+        return view('admin.lapangan.index', compact('lapangan'));
+    }
 
     public function create()
     {
@@ -28,12 +28,12 @@ class LapanganController extends Controller
             'lantai' => 'required|string|max:255',
             'harga' => 'required|numeric|min:0',
             'deskripsi' => 'nullable|string',
-            'foto' => 'nullable|image|max:5120',
+            'gambar' => 'nullable|image|max:5120',
             'aktif' => 'nullable|boolean',
         ]);
 
-        if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')
+        if ($request->hasFile('gambar')) {
+            $validated['gambar'] = $request->file('gambar')
                 ->store('lapangan', 'public');
         }
 
@@ -63,16 +63,16 @@ class LapanganController extends Controller
             'lantai' => 'required|string|max:255',
             'harga' => 'required|numeric|min:0',
             'deskripsi' => 'nullable|string',
-            'foto' => 'nullable|image|max:5120',
+            'gambar' => 'nullable|image|max:5120',
             'aktif' => 'nullable|boolean',
         ]);
 
-        if ($request->hasFile('foto')) {
-            if ($lapangan->foto) {
-                Storage::disk('public')->delete($lapangan->foto);
+        if ($request->hasFile('gambar')) {
+            if ($lapangan->gambar) {
+                Storage::disk('public')->delete($lapangan->gambar);
             }
 
-            $validated['foto'] = $request->file('foto')
+            $validated['gambar'] = $request->file('gambar')
                 ->store('lapangan', 'public');
         }
 
@@ -87,8 +87,8 @@ class LapanganController extends Controller
 
     public function destroy(Lapangan $lapangan)
     {
-        if ($lapangan->foto) {
-            Storage::disk('public')->delete($lapangan->foto);
+        if ($lapangan->gambar) {
+            Storage::disk('public')->delete($lapangan->gambar);
         }
 
         $lapangan->delete();
