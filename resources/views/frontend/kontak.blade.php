@@ -73,7 +73,7 @@
           <div class="media contact-info">
             <span class="contact-info__icon"><i class="ti-tablet"></i></span>
             <div class="media-body">
-              <h3>+62 896-7642-3399</h3>
+              <h3>+62 856-0068-9083</h3>
               <p>Setiap hari 07.00 - 23.00</p>
             </div>
           </div>
