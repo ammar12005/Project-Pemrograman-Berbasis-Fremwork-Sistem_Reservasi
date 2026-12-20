@@ -105,7 +105,7 @@
                     <div class="col-md-8 col-xl-6">
                         <div class="sub_header_social_icon">
                             <a href="https://wa.me/6289676423399?text=Halo%2C%20saya%20mau%20tanya%20booking%20lapangan" target="_blank" rel="noopener">
-                                <i class="flaticon-phone"></i>+62 896-7642-3399
+                                <i class="flaticon-phone"></i>+62 856-0068-9083
                             </a>
                             @auth
                                 <span class="header-greeting">Halo, {{ \Illuminate\Support\Str::words(auth()->user()->name, 2, '') }}</span>
@@ -234,7 +234,7 @@
                     <h4>Kontak</h4>
                     <ul>
                         <li><span class="ti-location-pin"></span> Jl. Setiabudi No. 128, Semarang</li>
-                        <li><span class="ti-mobile"></span> +62 896-7642-3399</li>
+                        <li><span class="ti-mobile"></span> +62 856-0068-9083</li>
                         <li><span class="ti-time"></span> Buka setiap hari 07.00 - 23.00</li>
                     </ul>
                 </div>
